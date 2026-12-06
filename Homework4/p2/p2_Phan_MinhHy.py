@@ -37,5 +37,10 @@ def main():
     for pair in islice(pairs, 8):
         print(pair)
 
+    print("\nPart D:")
+    numbers = map(lambda x: x % 101, rnd_gen(1, -1))
+    result = filter(lambda x: x % 13 == 0, numbers)
+    print(list(islice(result, 10)))
+
 if __name__ == "__main__":
     main()
