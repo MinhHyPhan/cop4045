@@ -26,5 +26,9 @@ def main():
     print("Part A:")
     print(list(islice(gen_rndtup(10), 8)))
 
+    print("\nPart B:")
+    result = filterfalse(lambda t: t[0] + t[1] < 6,gen_rndtup(10))
+    print(list(islice(result, 8)))
+
 if __name__ == "__main__":
     main()
