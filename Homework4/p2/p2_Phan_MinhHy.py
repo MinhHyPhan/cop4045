@@ -42,5 +42,16 @@ def main():
     result = filter(lambda x: x % 13 == 0, numbers)
     print(list(islice(result, 10)))
 
+    print("\nPart E:")
+    pairs = filter(lambda t: t[0] + t[1] >= 5, gen_rndtup(10))
+    pairs = list(islice(pairs, 10))
+    a = map(lambda t: t[0], pairs)
+    b = map(lambda t: t[1], pairs)
+    sum_a = reduce(lambda x, y: x + y, a)
+    sum_b = reduce(lambda x, y: x + y, b)
+    print((sum_a, sum_b))
+
+    print("\nName: Minh Hy Phan")
+    print("Znumber: Z23766758")
 if __name__ == "__main__":
     main()
