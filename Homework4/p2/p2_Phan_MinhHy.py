@@ -30,5 +30,12 @@ def main():
     result = filterfalse(lambda t: t[0] + t[1] < 6,gen_rndtup(10))
     print(list(islice(result, 8)))
 
+    print("\nPart C:")
+    a = (x % 101 for x in rnd_gen(1, -1))
+    b = (x % 101 for x in rnd_gen(2, -1))
+    pairs = ((x, y) for x, y in zip(a, b) if x <= y)
+    for pair in islice(pairs, 8):
+        print(pair)
+
 if __name__ == "__main__":
     main()
