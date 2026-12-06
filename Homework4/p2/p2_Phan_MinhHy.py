@@ -1,0 +1,30 @@
+from itertools import islice, filterfalse
+from functools import reduce
+
+M = 2 ** 32
+A = 22695477
+C = 1
+
+def rnd_gen(x0, n):
+    x = x0
+    count = 0
+
+    while n < 0 or count < n:
+        x = (A * x + C) % M
+        count += 1
+        yield x
+
+def gen_rndtup(m):
+    gen = rnd_gen(1, -1)
+
+    while True:
+        a = next(gen) % m
+        b = next(gen) % m
+        yield (min(a, b), max(a, b))
+
+def main():
+    print("Part A:")
+    print(list(islice(gen_rndtup(10), 8)))
+
+if __name__ == "__main__":
+    main()
