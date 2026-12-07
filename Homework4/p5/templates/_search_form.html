@@ -1,0 +1,10 @@
+<form method="get" action="{{ url_for('search') }}">
+    <label for="search-author">Author or callsign</label>
+    <input id="search-author" name="author" value="{{ author or '' }}"
+           maxlength="80" placeholder="Any callsign">
+
+    <label for="search-items">Words or hashtags</label>
+    <input id="search-items" name="items" value="{{ items or '' }}" maxlength="500"
+           placeholder="For example: flight #Theves">
+    <button type="submit">Search dispatches</button>
+</form>

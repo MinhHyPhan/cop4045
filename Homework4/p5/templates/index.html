@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wings of Theves Fan Club</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-frame">
+        {% include "_masthead.html" %}
+
+        <main>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <ul class="messages" role="status">
+                        {% for message in messages %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+
+            {% if username %}
+                <div class="identity-bar">
+                    <span>FLIGHT RECORD ACTIVE</span>
+                    <span>CALLSIGN: <strong>{{ username }}</strong></span>
+                </div>
+                <section class="panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">YOUR VOICE MATTERS</p>
+                        <h2>Send a dispatch</h2>
+                        <p>Share a story, sighting, or photograph from home. Keep Theves in the world's sight.</p>
+                    </div>
+                    <form method="post" action="{{ url_for('index') }}" enctype="multipart/form-data">
+                        <label for="comment">Dispatch</label>
+                        <textarea id="comment" name="comment" maxlength="2000"
+                                  placeholder="Write a flight story or field note. Add hashtags to help others find it."></textarea>
+                        <label for="image">Attach a photograph (optional, up to 5 MB)</label>
+                        <input id="image" name="image" type="file"
+                               accept=".gif,.jpeg,.jpg,.png,.webp,image/gif,image/jpeg,image/png,image/webp">
+                        <button type="submit">Publish dispatch</button>
+                    </form>
+                    <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+                        <button type="submit" class="button-secondary">Change callsign</button>
+                    </form>
+                </section>
+            {% else %}
+                <section class="panel">
+                    <div class="section-heading">
+                        <p class="eyebrow">REPORT FOR DUTY</p>
+                        <h2>Join the conversation</h2>
+                        <p>Choose a callsign to stand with Theves and keep its stories alive.</p>
+                    </div>
+                    <form method="post" action="{{ url_for('index') }}">
+                        <label for="name">Your name or callsign</label>
+                        <input id="name" name="name" maxlength="80" required>
+                        <button type="submit" name="set_name" value="1">Join the club</button>
+                    </form>
+                </section>
+            {% endif %}
+
+            <section class="panel">
+                <div class="section-heading">
+                    <p class="eyebrow">INTELLIGENCE DESK</p>
+                    <h2>Search dispatches</h2>
+                    <p>Find a fellow pilot by callsign, words, or hashtags.</p>
+                </div>
+                {% include "_search_form.html" %}
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <p class="eyebrow">LATEST FROM THE SQUADRON</p>
+                    <h2>Flight bulletin</h2>
+                </div>
+                {% include "_comments_table.html" %}
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            {% if username %}
+                Your callsign: <strong>{{ username }}</strong>
+            {% else %}
+                Your callsign: not set
+            {% endif %}
+            <span>FEDERATION OF CENTRAL USEA | THEVES COMMUNITY BULLETIN</span>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dispatch Search | Wings of Theves Fan Club</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-frame">
+        {% include "_masthead.html" %}
+
+        <main>
+            <p class="page-links"><a href="{{ url_for('index') }}">Return to the flight bulletin</a></p>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <p class="eyebrow">INTELLIGENCE DESK</p>
+                    <h2>Search dispatches</h2>
+                    <p>Find a fellow pilot by callsign, words, or hashtags.</p>
+                </div>
+                {% include "_search_form.html" %}
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <p class="eyebrow">SEARCH RESULTS</p>
+                    <h2>Matching dispatches</h2>
+                </div>
+                {% include "_comments_table.html" %}
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            FEDERATION OF CENTRAL USEA | THEVES COMMUNITY BULLETIN
+        </footer>
+    </div>
+</body>
+</html>
