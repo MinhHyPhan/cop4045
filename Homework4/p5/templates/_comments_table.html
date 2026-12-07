@@ -1,71 +1,69 @@
 {% if comments %}
-    <div class="table-scroll">
-        <table class="dispatch-table">
-            <thead>
-                <tr>
-                    <th>Dispatch</th>
-                    <th>Callsign</th>
-                    <th>Filed</th>
-                    <th>Tags</th>
-                    <th>Photograph</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for comment in comments %}
-                    <tr>
-                        <td class="comment">
-                            {{ comment["body"] }}
-                            {% if comment["replies"] %}
-                                <div class="reply-list">
-                                    <strong>Club replies</strong>
-                                    {% for reply in comment["replies"] %}
-                                        <div class="reply-item">
-                                            <p>{{ reply["body"] }}</p>
-                                            <small>{{ reply["author"] }} | {{ reply["created_at"] }}</small>
-                                            {% if reply["image_filename"] %}
-                                                {% set reply_image_url = url_for('static', filename='uploads/' ~ reply['image_filename']) %}
-                                                <a href="{{ reply_image_url }}" target="_blank" rel="noopener"
-                                                   title="Open original-size reply image">
-                                                    <img class="reply-image" src="{{ reply_image_url }}"
-                                                         alt="Image attached to reply" loading="lazy">
-                                                </a>
-                                            {% endif %}
-                                        </div>
-                                    {% endfor %}
+    <div class="dispatch-list">
+        {% for comment in comments %}
+            <article class="dispatch-card">
+                <header class="dispatch-header">
+                    <strong class="dispatch-author">{{ comment["author"] }}</strong>
+                    <time class="dispatch-date">{{ comment["created_at"] }}</time>
+                </header>
+                {% if comment["body"] %}
+                    <p class="dispatch-text">{{ comment["body"] }}</p>
+                {% endif %}
+                {% if comment["hashtags"] %}
+                    <p class="dispatch-tags">{{ comment["hashtags"] }}</p>
+                {% endif %}
+                {% if comment["image_filename"] %}
+                    {% set image_url = url_for('static', filename='uploads/' ~ comment['image_filename']) %}
+                    <a href="{{ image_url }}" target="_blank" rel="noopener"
+                       title="Open original-size image">
+                        <img class="comment-image" src="{{ image_url }}"
+                             alt="Image attached to post" loading="lazy">
+                    </a>
+                {% endif %}
+                <details class="reply-toggle">
+                    <summary>Replies ({{ comment["replies"]|length }})</summary>
+                    {% if comment["replies"] %}
+                        <div class="reply-list">
+                            {% for reply in comment["replies"] %}
+                                <div class="reply-item">
+                                    <header class="reply-header">
+                                        <strong>{{ reply["author"] }}</strong>
+                                        <time>{{ reply["created_at"] }}</time>
+                                    </header>
+                                    {% if reply["body"] %}
+                                        <p>{{ reply["body"] }}</p>
+                                    {% endif %}
+                                    {% if reply["image_filename"] %}
+                                        {% set reply_image_url = url_for('static', filename='uploads/' ~ reply['image_filename']) %}
+                                        <a href="{{ reply_image_url }}" target="_blank" rel="noopener"
+                                           title="Open original-size reply image">
+                                            <img class="reply-image" src="{{ reply_image_url }}"
+                                                 alt="Image attached to reply" loading="lazy">
+                                        </a>
+                                    {% endif %}
                                 </div>
-                            {% endif %}
-                            {% if username %}
-                                <form class="reply-form" method="post" enctype="multipart/form-data"
-                                      action="{{ url_for('reply', comment_id=comment['id']) }}">
-                                    <label for="reply-{{ comment['id'] }}">Add to the discussion</label>
-                                    <textarea id="reply-{{ comment['id'] }}" name="body"
-                                              maxlength="1000"></textarea>
-                                    <label for="reply-image-{{ comment['id'] }}">Attach an image (optional, up to 5 MB)</label>
-                                    <input id="reply-image-{{ comment['id'] }}" name="image" type="file"
-                                           accept=".gif,.jpeg,.jpg,.png,.webp,image/gif,image/jpeg,image/png,image/webp">
-                                    <button type="submit" class="button-secondary">Transmit reply</button>
-                                </form>
-                            {% else %}
-                                <small>Join the club to reply to this dispatch.</small>
-                            {% endif %}
-                        </td>
-                        <td>{{ comment["author"] }}</td>
-                        <td>{{ comment["created_at"] }}</td>
-                        <td>{{ comment["hashtags"] }}</td>
-                        <td>
-                            {% if comment["image_filename"] %}
-                                {% set image_url = url_for('static', filename='uploads/' ~ comment['image_filename']) %}
-                                <a href="{{ image_url }}" target="_blank" rel="noopener"
-                                   title="Open original-size image">
-                                    <img class="comment-image" src="{{ image_url }}"
-                                         alt="Open original-size image" loading="lazy">
-                                </a>
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="empty-state">No replies yet.</p>
+                    {% endif %}
+                    {% if username %}
+                        <form class="reply-form" method="post" enctype="multipart/form-data"
+                              action="{{ url_for('reply', comment_id=comment['id']) }}">
+                            <label for="reply-{{ comment['id'] }}">Add to the discussion</label>
+                            <textarea id="reply-{{ comment['id'] }}" name="body"
+                                      maxlength="1000" rows="1"></textarea>
+                            <label for="reply-image-{{ comment['id'] }}">Attach an image (optional, up to 5 MB)</label>
+                            <input id="reply-image-{{ comment['id'] }}" name="image" type="file"
+                                   accept=".gif,.jpeg,.jpg,.png,.webp,image/gif,image/jpeg,image/png,image/webp">
+                            <button type="submit" class="button-secondary">Transmit reply</button>
+                        </form>
+                    {% else %}
+                        <small>Join the club to reply to this dispatch.</small>
+                    {% endif %}
+                </details>
+            </article>
+        {% endfor %}
     </div>
 {% else %}
     <p class="empty-state">No dispatches yet. Be the first to report in.</p>

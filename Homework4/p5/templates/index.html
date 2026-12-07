@@ -34,7 +34,7 @@
                     </div>
                     <form method="post" action="{{ url_for('index') }}" enctype="multipart/form-data">
                         <label for="comment">Dispatch</label>
-                        <textarea id="comment" name="comment" maxlength="2000"
+                        <textarea id="comment" name="comment" maxlength="2000" rows="1"
                                   placeholder="Write a flight story or field note. Add hashtags to help others find it."></textarea>
                         <label for="image">Attach a photograph (optional, up to 5 MB)</label>
                         <input id="image" name="image" type="file"
@@ -87,5 +87,6 @@
             <span>FEDERATION OF CENTRAL USEA | THEVES COMMUNITY BULLETIN</span>
         </footer>
     </div>
+    <script src="{{ url_for('static', filename='textarea-autosize.js') }}" defer></script>
 </body>
 </html>
