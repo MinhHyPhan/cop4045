@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
-
+import sys
 
 def image_load(filename):
     return plt.imread(filename)
@@ -42,7 +42,6 @@ def updatefig(*args):
 
 # create animation object that will call function updatefig every 60 ms
 ani = animation.FuncAnimation(fig, updatefig, interval=60,blit=False, cache_frame_data=False)
-
 plt.title("Image transformation")
 plt.axis("off")
 plt.show()
